@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Progress Circle</title>
+  <style>
+    body { background: #f1f2f6; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+    .circle { width: 150px; height: 150px; position: relative; }
+    svg { transform: rotate(-90deg); }
+    .bg { fill: none; stroke: #ddd; stroke-width: 15; }
+    .progress { fill: none; stroke: #27ae60; stroke-width: 15; stroke-linecap: round; stroke-dasharray: 440; stroke-dashoffset: 440; animation: load 3s forwards; }
+    .percent { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 1.5em; font-weight: bold; }
+    @keyframes load { to { stroke-dashoffset: 110; } }
+  </style>
+</head>
+<body>
+  <div class="circle">
+    <svg width="150" height="150">
+      <circle class="bg" cx="75" cy="75" r="70"></circle>
+      <circle class="progress" cx="75" cy="75" r="70"></circle>
+    </svg>
+    <div class="percent">75%</div>
+  </div>
+</body>
+</html>
